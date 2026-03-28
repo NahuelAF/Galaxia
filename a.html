@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Those Eyes ✦</title>
+
+<style>
+body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: Arial;
+  overflow: hidden;
+}
+
+/* Pantalla inicio */
+#start {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, #020617, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+  transition: opacity 1s;
+}
+
+#start button {
+  padding: 12px 25px;
+  background: transparent;
+  border: 1px solid white;
+  color: white;
+  cursor: pointer;
+}
+
+/* Letras */
+#lyrics {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 2rem;
+  padding: 20px;
+}
+
+.word {
+  opacity: 0;
+  display: inline-block;
+  margin: 0 4px;
+  transform: translateY(15px);
+  transition: all 0.4s ease;
+  will-change: transform, opacity;
+}
+
+.word.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<div id="start">
+  <h1>Para vos ✦</h1>
+  <button onclick="start()">Entrar</button>
+</div>
+
+<div id="lyrics"></div>
+
+<audio id="audio" src="assets/audio/song.mp3" preload="auto"></audio>
+
+<script>
+const audio = document.getElementById("audio");
+const lyrics = document.getElementById("lyrics");
+
+/* 🔥 TIMELINE EXACTO */
+const timeline = [
+  { time: 0, text: "When we're out in a crowd laughing loud" },
+  { time: 5, text: "And nobody knows why" },
+  { time: 12, text: "When we're lost at a club getting drunk" },
+  { time: 16, text: "And you give me that smile" },
+  { time: 24, text: "Going home in the back of a car" },
+  { time: 29, text: "And your hand touches mine" },
+  { time: 36, text: "When we're done making love" },
+  { time: 39, text: "And you look up and give me those eyes" },
+  { time: 47, text: "Cause all of the small things that you do" },
+  { time: 54, text: "Are what remind me why I fell for you" },
+  { time: 59, text: "And when we're apart and I'm missing you" },
+  { time: 66, text: "I close my eyes and all I see is you" },
+  { time: 71, text: "And the small things you do" },
+  { time: 84, text: "When you call me at night while you're out" },
+  { time: 89, text: "Getting high with your friends" },
+  { time: 96, text: "Every hi every bye every I love you you've ever said" },
+  { time: 108, text: "Cause all of the small things that you do" },
+  { time: 114, text: "Are what remind me why I fell for you" },
+  { time: 120, text: "And when we're apart and I'm missing you" },
+  { time: 126, text: "I close my eyes and all I see is you" },
+  { time: 131, text: "And the small things you do" },
+  { time: 156, text: "When we're done making love" },
+  { time: 159, text: "And you look up and give me those eyes" },
+  { time: 167, text: "Cause all of the small things that you do" },
+  { time: 174, text: "Are what remind me why I fell for you" },
+  { time: 180, text: "And when we're apart and I'm missing you" },
+  { time: 186, text: "I close my eyes and all I see is you" },
+  { time: 191, text: "And all I see is you and the small things you do" },
+  { time: 203, text: "All the small things you do" }
+];
+
+/* Inicio */
+function start() {
+  const startScreen = document.getElementById("start");
+
+  startScreen.style.opacity = "0";
+  setTimeout(() => startScreen.style.display = "none", 800);
+
+  audio.currentTime = 0;
+  audio.play();
+
+  runLyrics();
+}
+
+/* Mostrar palabras */
+function showText(text) {
+  const oldWords = document.querySelectorAll(".word");
+
+  // 🔥 Fade OUT progresivo de las palabras anteriores
+  oldWords.forEach((word, i) => {
+    setTimeout(() => {
+      word.style.opacity = "0";
+      word.style.transform = "translateY(-10px)";
+    }, i * 40);
+  });
+
+  // Espera a que desaparezcan antes de limpiar
+  setTimeout(() => {
+    lyrics.innerHTML = "";
+
+    const words = text.split(" ");
+
+    words.forEach((word, i) => {
+      const span = document.createElement("span");
+      span.textContent = word;
+      span.classList.add("word");
+
+      lyrics.appendChild(span);
+
+      // 🔥 Entrada progresiva
+      setTimeout(() => {
+        span.classList.add("show");
+      }, i * 160);
+    });
+
+  }, 300); // tiempo del fade out
+}
+
+/* Control tiempo */
+function runLyrics() {
+  let i = 0;
+
+  const interval = setInterval(() => {
+    if (i >= timeline.length) return;
+
+    if (audio.currentTime >= timeline[i].time) {
+      showText(timeline[i].text);
+      i++;
+    }
+  }, 100);
+}
+</script>
+
+</body>
+</html>
